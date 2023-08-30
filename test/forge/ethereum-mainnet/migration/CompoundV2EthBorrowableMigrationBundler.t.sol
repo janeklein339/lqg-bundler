@@ -34,10 +34,11 @@ contract CompoundV2EthBorrowableMigrationBundler is BaseMigrationTest {
         _cTokens[WETH] = cETHv2;
         vm.label(cDAIv2, "cDAIv2");
         _cTokens[DAI] = cDAIv2;
-
-        vm.label(address(bundler), "Compound V2 Migration Bundler");
+        vm.label(cUSDCv2, "cUSDCv2");
+        _cTokens[USDC] = cUSDCv2;
 
         bundler = new CompoundV2MigrationBundler(address(morpho), WETH, cETHv2);
+        vm.label(address(bundler), "Compound V2 Migration Bundler");
 
         collateralCToken = _getCToken(DAI);
 
